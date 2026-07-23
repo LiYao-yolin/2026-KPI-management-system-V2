@@ -1,0 +1,152 @@
+<div th:fragment="detailsKpiTable(kpiItem, themeId, name, label)">
+    <div style="display:flex; align-items:center; justify-content:space-between;">
+        <h2 class="theme-title" th:text="${kpiItem.definition}"></h2>
+        <form th:action="@{'/themeKpi/' + ${themeId} + '/' + ${name} + '/' + ${kpiItem.id} + '/edit'}" method="get" style="margin:0;">
+            <button type="submit" class="fancy-btn">変更</button>
+        </form>
+        <form th:action="@{'/themeKpi/' + ${themeId} + '/' + ${name} + '/' + ${kpiItem.id} + '/delete'}" method="post" style="margin:0;" onsubmit="return confirm('本当に削除しますか？');">
+            <button type="submit" class="fancy-btn-delete">削除</button>
+        </form>
+    </div>
+    <table class="theme-entity-table">
+    <tr><th>1Q実績</th><td th:text="${kpiItem.q1Result != null ? kpiItem.q1Result.stripTrailingZeros().toPlainString() : ''}" th:attr="id=${'q1Result_' + kpiItem.id}"></td></tr>
+    <tr><th>2Q実績</th><td th:text="${kpiItem.q2Result != null ? kpiItem.q2Result.stripTrailingZeros().toPlainString() : ''}" th:attr="id=${'q2Result_' + kpiItem.id}"></td></tr>
+    <tr><th>3Q実績</th><td th:text="${kpiItem.q3Result != null ? kpiItem.q3Result.stripTrailingZeros().toPlainString() : ''}" th:attr="id=${'q3Result_' + kpiItem.id}"></td></tr>
+    <tr><th>4Q実績</th><td th:text="${kpiItem.q4Result != null ? kpiItem.q4Result.stripTrailingZeros().toPlainString() : ''}" th:attr="id=${'q4Result_' + kpiItem.id}"></td></tr>
+    </table>
+    <div style="width:100%; max-width:500px; margin:20px auto;">
+        <canvas th:attr="id=${'quarterResultsChart_' + kpiItem.id + name}"></canvas>
+    </div>
+    <script th:inline="javascript">
+    var kpiItemId = [[${kpiItem.id} + ${name}]];
+    qValues[kpiItemId] = [
+        [[${kpiItem.lastYearValue}]],
+        [[${kpiItem.q1Result}]],
+        [[${kpiItem.q2Result}]],
+        [[${kpiItem.q3Result}]],
+        [[${kpiItem.q4Result}]]
+    ];
+    var ctxElem = document.getElementById('quarterResultsChart_' + kpiItemId);
+    var annualTarget = [[${kpiItem.annualTarget}]];
+    var validValues = qValues[kpiItemId].concat([annualTarget]).filter(function(v) {
+        return v !== null && v !== undefined && v !== '' && v !== 'null' && !isNaN(Number(v));
+    });
+    var minQ = Math.min(...validValues);
+    var maxQ = Math.max(...validValues);
+    if (ctxElem) {
+        var ctx = ctxElem.getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['前年', '1Q', '2Q', '3Q', '4Q'],
+                datasets: [
+                    {
+                        label: '四半期実績',
+                        data: qValues[kpiItemId],
+                        fill: false,
+                        borderColor: 'rgba(54, 162, 235, 1)',
+                        backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                        tension: 0.2,
+                        pointBackgroundColor: 'rgba(54, 162, 235, 1)',
+                        pointBorderColor: '#fff',
+                        pointRadius: 5
+                    },
+                    {
+                        label: '年度目標値',
+                        data: Array(qValues[kpiItemId].length).fill(annualTarget),
+                        borderColor: 'rgba(255, 99, 132, 0.7)',
+                        borderWidth: 2,
+                        borderDash: [6, 6],
+                        pointRadius: 0,
+                        fill: false,
+                        backgroundColor: 'rgba(255, 99, 132, 0.1)',
+                    }
+                ]
+            },
+            options: {
+                scales: {
+                    y: {
+                        min: minQ,
+                        max: maxQ,
+                        beginAtZero: false
+                    }
+                }
+            }
+        });
+    }
+    
+    kpiItemId = '[[${kpiItem.id}]]' + '[[${name}]]';
+    var q1Result = '[[${kpiItem.q1Result}]]';
+    var q2Result = '[[${kpiItem.q2Result}]]';
+    var q3Result = '[[${kpiItem.q3Result}]]';
+    var q4Result = '[[${kpiItem.q4Result}]]';
+    // 数値変換
+    var q1Num = parseFloat(q1Result);
+    var q2Num = parseFloat(q2Result);
+    var q3Num = parseFloat(q3Result);
+    var q4Num = parseFloat(q4Result);
+    qValues[kpiItemId] = [q1Num, q2Num, q3Num, q4Num];
+    (function() {
+        var today = new Date();
+        // ThemeKpiDetailsDtoのfiscalYearをJS変数に埋め込む
+        var year = /*[[${themeKpi.fiscalYear}]]*/ 2025;
+        // console.log('fiscal year:', year);
+        // 3Q, 4Qは年度跨ぎ対応
+        var q3Year = year + 1;
+        var q4Year = year + 1;
+        var deadlines = [
+            new Date(year, 6, 31),  // 1Q: 7/31
+            new Date(year, 9, 31),  // 2Q: 10/31
+            new Date(q3Year, 0, 31),  // 3Q: 1/31 (年度跨ぎ)
+            new Date(q4Year, 3, 30)   // 4Q: 4/30 (年度跨ぎ)
+        ];
+        var results = [q1Result, q2Result, q3Result, q4Result];
+        var idStr = '[[${kpiItem.id}]]';
+        var ids = [
+            'q1Result_' + idStr,
+            'q2Result_' + idStr,
+            'q3Result_' + idStr,
+            'q4Result_' + idStr
+        ];
+        for (var i = 0; i < 4; i++) {
+            var cell = document.getElementById(ids[i]);
+            var val = results[i];
+            // デバッグ用: 値を出力
+            if (cell) {
+                console.log('cell id:', ids[i], 'value:', val, 'deadline:', deadlines[i], 'today:', today);
+            }
+            // 未入力判定: null, 空文字, "null"文字列, 未定義, または数値でない
+            var isMissing = (val === null || val === '' || val === undefined || val === 'null' || isNaN(Number(val)));
+            if (cell && isMissing && today > deadlines[i]) {
+                cell.classList.add('highlight-missing');
+                cell.textContent = '入力してください';
+            }
+        }
+    })();
+    </script>
+    <table class="theme-entity-table">
+        <tr><th>指標定義</th><td th:text="${kpiItem.definition}"></td></tr>
+        <tr><th>前年度末現状値</th><td th:text="${kpiItem.lastYearValue != null ? kpiItem.lastYearValue.stripTrailingZeros().toPlainString() : ''}"></td></tr>
+        <tr><th>上期目標値</th><td th:text="${kpiItem.firstHalfTarget != null ? kpiItem.firstHalfTarget.stripTrailingZeros().toPlainString() : ''}"></td></tr>
+        <tr><th>年度末目標値</th><td th:text="${kpiItem.annualTarget != null ? kpiItem.annualTarget.stripTrailingZeros().toPlainString() : ''}"></td></tr>
+    </table>
+    <div th:if="${name == 'middleKpi' && kpiItem.kpiTargets != null && !kpiItem.kpiTargets.isEmpty()}" style="margin-top:20px;">
+        <label for="kpiTargets" style="font-weight:bold; font-size:1.1em; color:#333; margin-bottom: 20px;">評価対象の事業部・プロジェクト</label>
+        <table class="theme-entity-table">
+            <thead>
+                <tr>
+                    <th style="width:1%; white-space:nowrap;">#</th>
+                    <th>事業部</th>
+                    <th>プロジェクト</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="target, iterStat : ${kpiItem.kpiTargets}">
+                    <th style="width:1%; white-space:nowrap;" th:text="${iterStat.index + 1}"></th>
+                    <td th:text="${target.businessDivision}"></td>
+                    <td th:text="${target.project}"></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

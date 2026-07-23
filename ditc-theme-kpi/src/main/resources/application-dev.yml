@@ -1,0 +1,27 @@
+logging:
+  level:
+    org:
+      springframework: DEBUG
+spring:
+  thymeleaf:
+      encoding: UTF-8
+  datasource:
+    url: jdbc:hsqldb:mem:devdb;DB_CLOSE_DELAY=-1;
+    driver-class-name: org.hsqldb.jdbc.JDBCDriver
+    username: sa
+    password: 
+  jpa:
+    hibernate:
+      ddl-auto: update
+  sql:
+    init:
+      encoding: UTF-8
+      mode: always
+      platform: hsqldb
+      data-locations: classpath:db/init-data.sql
+server:
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true

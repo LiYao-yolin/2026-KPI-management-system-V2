@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/common :: head('KPI一覧')"></head>
+<body>
+    <header th:replace="fragments/common :: header"></header>
+    <div th:replace="fragments/common :: serverMessages"></div>
+    <div class="theme-container">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+            <h1>KPI一覧</h1>
+            <form method="get" class="theme-list-controls theme-list-form" id="themeListForm" style="margin:0;">
+                <button type="submit" formaction="/themeKpi/themeList">テーマ一覧画面へ</button>
+                <button type="button" onclick="location.href='/themeKpi/new'">新規登録</button>
+            </form>
+        </div>
+        <div class="theme-list-controls">
+            <label>年度:
+                <select name="year" id="yearSelect">
+                    <option th:each="y : ${fiscalYears}" th:value="${y}" th:text="${y}" th:selected="${y == fiscalYear}"></option>
+                </select>
+            </label>
+            <label>分類項目:
+                <select name="sortField" id="sortFieldSelect">
+                    <option value="">未指定（並び替えなし）</option>
+                    <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}"></option>
+                </select>
+            </label>
+            <label>フィルタリング:
+                <select name="filterField" id="filterFieldSelect">
+                    <option value="" selected="true" disabled>選択してください</option>
+                    <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}"></option>
+                </select>
+            </label>
+            <select name="filterValue" id="filterValueSelect" hidden="true"></select>
+        </div>
+        <div id="activeFilters" class="active-filters"></div>
+        <div id="kpiTableContainer">
+            <table class="theme-entity-table">
+                <thead>
+                    <tr>
+                        <th>テーマ</th>
+                        <th>結果指標</th>
+                        <th>中間指標</th>
+                        <th>先行指標</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <div th:each="kpiItem : ${kpiList}">
+                        <tr th:replace="fragments/kpiRow :: kpiRow(${kpiItem})"></tr>
+                    </div>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script th:inline="javascript">
+        const themeLifeCycles = [[${lifeCycles}]];
+        const themeMajorThemes = [[${majorThemes}]];
+        const themeSegments = [[${segments}]];
+        const themeTechDomains = [[${techDomains}]];
+        const themeDivisions = [[${themeDivisions}]];
+        const themePolicies = [[${policies}]];
+        const themeDitcMembers = [[${ditcMembers}]];
+        const themeOutcomeDefinitions = [[${outcomeDefinitions}]];
+    </script>
+    <script src="/js/chart.js"></script>
+    <script src="/js/kpiList.js"></script>
+    <script th:replace="fragments/common :: scripts"></script>
+</body>
+</html>

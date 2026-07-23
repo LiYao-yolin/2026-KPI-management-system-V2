@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    driver-class-name: org.hsqldb.jdbc.JDBCDriver
+    url: jdbc:hsqldb:mem:testdb
+    username: sa
+    password: 
+  jpa:
+    hibernate:
+      ddl-auto: none
+  sql:
+    init:
+      encoding: UTF-8
+      mode: always
+      platform: hsqldb
+      schema-locations: classpath:db/create_table.sql
+      data-locations: classpath:db/init_table.sql
+server:
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+      enabled: true

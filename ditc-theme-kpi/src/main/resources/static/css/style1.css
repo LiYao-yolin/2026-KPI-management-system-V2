@@ -1,0 +1,223 @@
+body {
+    font-family: 'Segoe UI', 'Meiryo', sans-serif;
+    background-color: #eaf6fb;
+    padding: 30px;
+}
+
+.page-header {
+    background-color: #b1ceeb;
+    padding: 30px;
+    max-width: 800px;
+    margin: auto;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-size: 20px;
+    color: #333;
+    margin: 0;
+    font-weight: bold;
+}
+
+.page-header a {
+    color: #0078D4;
+    text-decoration: none;
+}
+
+.page-header a:hover {
+    text-decoration: underline;
+}
+
+.h2 {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin: 32px 0 0 0;
+    text-align: left;
+    padding-left: 32px;
+}
+
+.kpi-container {
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    max-width: 800px;
+    width: 100%;
+    margin: auto;
+    margin-top: 70px;
+    padding: 30px;
+}
+
+.section {
+    background-color: #f0f4f8;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.input-box {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.input-box label {
+    width: 150px;
+    font-weight: bold;
+    color: #333;
+}
+
+.input-box input {
+    flex: 1;
+    font-size: 14px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
+    margin-right: 0;
+}
+
+.required {
+    color: red;
+    margin-left: 4px;
+}
+
+.error {
+    border: 1.5px solid #e74c3c !important;
+    box-shadow: 0 0 2px #e74c3c !important;
+    background-color: #ffecec !important;
+}
+
+.errorMsg {
+    color: #e74c3c;
+    display: none;
+    margin-left: 16px;
+    font-weight: bold;
+}
+
+.input-box-group {
+    margin-bottom: 20px;
+    width: 100%;
+    max-width: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.dual-inputs {
+    display: flex;
+    flex: 1;
+    gap: 2px;
+    margin-bottom: 2px;
+    width: calc(100% - 150px);
+    max-width: calc(100% - 150px);
+}
+
+.dual-inputs input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
+    margin-right: 0;
+    height: 35px;
+    box-sizing: border-box;
+}
+
+.criteria-remove-btn {
+    margin-left: 10px;
+    background: #e74c3c;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 0 10px;
+    font-size: 10px;
+    height: 32px;
+    min-width: 30px;
+    transition: background 0.2s;
+}
+
+.criteria-remove-btn:hover {
+    background: #c0392b;
+}
+
+.add-button {
+    text-align: left;
+    margin-bottom: 10px;
+}
+
+.add-button button {
+    padding: 6px 12px;
+    font-size: 14px;
+    border: none;
+    background-color: #0078D4;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.add-button button:hover {
+    background-color: #005ea2;
+}
+
+.btns {
+    text-align: right;
+    margin-top: 20px;
+}
+
+.btn-green {
+    background-color: #28a745;
+    color: white;
+    border-radius: 24px;
+    border: none;
+    box-shadow: 0 2px 8px rgba(40, 167, 69, 0.15);
+    padding: 8px 24px;
+    transition: box-shadow 0.2s;
+}
+
+.btn-green:hover {
+    background-color: #218838;
+    box-shadow: 0 4px 16px rgba(40, 167, 69, 0.25);
+}
+
+.btn-blue {
+    background-color: #0078D4;
+    color: white;
+    border-radius: 24px;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 120, 212, 0.15);
+    padding: 8px 24px;
+    transition: box-shadow 0.2s;
+}
+
+.btn-blue:hover {
+    background-color: #0056b3;
+    box-shadow: 0 4px 16px rgba(0, 120, 212, 0.25);
+}
+
+.btn-gray {
+    background-color: #6c757d;
+    color: white;
+    border-radius: 24px;
+    border: none;
+    box-shadow: 0 2px 8px rgba(108, 117, 125, 0.15);
+    padding: 8px 24px;
+    transition: box-shadow 0.2s;
+}
+
+.btn-gray:hover {
+    background-color: #495057;
+    box-shadow: 0 4px 16px rgba(108, 117, 125, 0.25);
+}

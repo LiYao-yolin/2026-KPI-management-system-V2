@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <head th:replace="fragments/common :: head('先行指標の情報登録')"></head>
+    <title>先行指標の情報登録</title>
+    <link rel="stylesheet" th:href="@{/css/style1.css}">
+</head>
+
+<body>
+    <header th:replace="fragments/common :: header"></header>
+    <div th:replace="fragments/common :: serverMessages"></div>
+
+    <div class="kpi-container">
+        <h2>KPI設定(先行指標)</h2>
+        <br>
+        <form>
+            <div class="section-title">テーマ基本情報</div>
+            <div class="section">
+                <div class="input-box">
+                    <label>ID </label>
+                    <input type="text" id="themeId" name="themeId" th:value="${themeInfo.themeCustomId}" readonly />
+                </div>
+                <div class="input-box">
+                    <label>テーマ名 </label>
+                    <input type="text" id="themeName" name="themeName" th:value="${themeInfo.themeName}" readonly />
+                </div>
+                <div class="input-box">
+                    <label>年度 </label>
+                    <input type="text" id="fiscalYear" name="fiscalYear" th:value="${themeInfo.fiscalYear}" readonly />
+                </div>
+                <div class="input-box">
+                    <label>技術領域 </label>
+                    <input type="text" id="techArea" name="techArea" th:value="${themeInfo.techDomain}" readonly />
+                </div>
+                <div class="input-box">
+                    <label>主担当部門 </label>
+                    <input type="text" id="mainDept" name="mainDept" th:value="${themeInfo.themeDivision}" readonly />
+                </div>
+            </div>
+        </form>
+
+        <form id="leadingKpiForm"
+            th:action="@{${leadingKpiInfo.leadingKpiId != null} ? '/themeKpi/' + ${themeId} + '/leadingKpi/' + ${leadingKpiInfo.leadingKpiId} : '/themeKpi/' + ${themeId} + '/leadingKpi'}"
+            method="post" th:object="${leadingKpiInfo}">
+            <div class="section-title">KPI設定 先行指標</div>
+            <div class="section">
+                <div class="input-box">
+                    <label>指標定義 <span class="required">※必須</span></label>
+                    <input type="text" id="leadingKpiDefinition" th:field="*{leadingKpiDefinition}"
+                        placeholder="例：サービス品質向上度合い" maxlength="200">
+                </div>
+                <div class="input-box">
+                    <label>計測項目 <span class="required">※必須</span></label>
+                    <input type="text" id="measurementItem" th:field="*{measurementItem}" placeholder="例：コスト"
+                        maxlength="100">
+                </div>
+                <div class="input-box">
+                    <label>前年度末現状値 </label>
+                    <input type="number" id="lastYearValue" name="lastYearValue" placeholder="例： 10"
+                        min="-9999999999.9999999999" max="9999999999.9999999999" step="any" th:value="*{lastYearValue != null ? lastYearValue.stripTrailingZeros().toPlainString() : ''}">
+                </div>
+                <div class="input-box">
+                    <label>上期目標値 </label>
+                    <input type="number" id="firstHalfTarget" name="firstHalfTarget" placeholder="例： 20"
+                        min="-9999999999.9999999999" max="9999999999.9999999999" step="any" th:value="*{firstHalfTarget != null ? firstHalfTarget.stripTrailingZeros().toPlainString() : ''}">
+                </div>
+                <div class="input-box">
+                    <label>年度末目標値 </label>
+                    <input type="number" id="fiscalYearEndValue" name="annualTarget" placeholder="例： 30"
+                        min="-9999999999.9999999999" max="9999999999.9999999999" step="any" th:value="*{annualTarget != null ? annualTarget.stripTrailingZeros().toPlainString() : ''}">
+                </div>
+                <div class="input-box">
+                    <label>基準値 </label>
+                    <input type="number" id="baselineValue" name="baselineValue" placeholder="0"
+                        min="-9999999999.9999999999" max="9999999999.9999999999" step="any" th:value="*{baselineValue != null ? baselineValue.stripTrailingZeros().toPlainString() : ''}">
+                </div>
+                <div class="input-box">
+                    <label>単位 <span class="required">※必須</span></label>
+                    <input type="text" id="unit" th:field="*{unit}" placeholder="例： 人、件、時間、円など" maxlength="10">
+                </div>
+            </div>
+            <script th:src="@{/js/KpiButtonHandlers.js}"></script>
+            <script th:replace="fragments/common :: scripts"></script>
+            <script th:src="@{/js/KpiInput.js}"></script>
+            <script th:replace="fragments/common :: scripts"></script>
+
+            <div class="btns">
+                <input type="hidden" id="proceedResultEditPage" name="proceedResultEditPage" value="false" />
+                <button class="btn-green" type="submit"
+                    onclick="document.getElementById('proceedResultEditPage').value = 'true'">実績値登録</button>
+                <button class="btn-blue" type="submit">保存</button>
+                <button class="btn-gray" id="clearBtn" type="button" onclick="handleClear()">クリア</button>
+            </div>
+        </form>
+    </div>
+
+    <script src="/js/KpiInput.js"></script>
+    <script th:replace="fragments/common :: scripts"></script>
+</body>
+
+</html>

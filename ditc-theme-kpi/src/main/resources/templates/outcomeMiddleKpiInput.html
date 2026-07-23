@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <head th:replace="fragments/common :: head('結果指標と中間指標の情報登録')"></head>
+    <title>結果・中間指標の情報登録</title>
+    <link rel="stylesheet" th:href="@{/css/style1.css}">
+</head>
+
+<body>
+    <header th:replace="fragments/common :: header"></header>
+    <div th:replace="fragments/common :: serverMessages"></div>
+
+    <div class="kpi-container">
+        <br>
+        <h2>KPI設定(結果・中間指標)</h2>
+        <br>
+        <form>
+            <div class="section-title">テーマ基本情報</div>
+            <div class="section">
+                <div class="input-box">
+                    <label>ID </label>
+                    <input type="text" id="themeId" name="themeId" th:value="${themeInfo.themeCustomId}" readonly />
+                </div>
+                <div class="input-box">
+                    <label>テーマ名 </label>
+                    <input type="text" id="themeName" name="themeName" th:value="${themeInfo.themeName}" readonly />
+                </div>
+                <div class="input-box">
+                    <label>年度 </label>
+                    <input type="text" id="fiscalYear" name="fiscalYear" th:value="${themeInfo.fiscalYear}" readonly />
+                </div>
+                <div class="input-box">
+                    <label>技術領域 </label>
+                    <input type="text" id="techDomain" name="techDomain" th:value="${themeInfo.techDomain}" readonly />
+                </div>
+                <div class="input-box">
+                    <label>主担当部門 </label>
+                    <input type="text" id="themeDivision" name="themeDivision" th:value="${themeInfo.themeDivision}"
+                        readonly />
+                </div>
+            </div>
+        </form>
+
+        <form id="outcomeMiddleKpiForm"
+            th:action="@{${outcomeMiddleKpiInfo.middleKpiId != null} ? '/themeKpi/' + ${themeId} + '/middleKpi/' + ${outcomeMiddleKpiInfo.middleKpiId} : '/themeKpi/' + ${themeId} + '/middleKpi'}"
+            method="post" th:object="${outcomeMiddleKpiInfo}">
+            <div class="section-title">KPI設定 結果指標</div>
+            <div class="section">
+                <div class="input-box">
+                    <label>指標定義 <span class="required">※必須</span></label>
+                    <select id="indicatorSelect" th:field="*{outcomeKpiDefinitionId}">
+                        <option value="">選択してください</option>
+                        <option th:each="kpiDef : ${kpiDefinitions}" th:value="${kpiDef.id}" th:text="${kpiDef.name}">
+                        </option>
+                        KPI Option</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="section-title">KPI設定 中間指標</div>
+            <div class="section">
+                <div class="input-box">
+                    <label>指標定義 <span class="required">※必須</span></label>
+                    <input type="text" id="middleKpiDefinition" th:field="*{middleKpiDefinition}"
+                        placeholder="例：サービス品質向上度合い(200桁以内)" maxlength="200">
+                </div>
+
+                <div class="input-box-group">
+                    <div class="input-box">
+                        <label>評価対象事業部・プロジェクト <span class="required">※必須</span></label>
+                        <div class="dual-inputs">
+                            <input type="text" id="division-input" placeholder="事業部 例: Bジ" maxlength="20" />
+                            <input type="text" id="project-input" placeholder="プロジェクト 例: 電池サービス" maxlength="20" />
+                        </div>
+                    </div>
+                    <div id="criteriaList">
+                        <th:block th:if="*{middleBusinessProject != null and !middleBusinessProject.empty}">
+                            <th:block th:each="bp, iterStat : *{middleBusinessProject}">
+                                <th:block
+                                    th:if="${bp != null and bp[0] != null and !#strings.isEmpty(bp[0]) and bp[1] != null and !#strings.isEmpty(bp[1])}">
+                                    <div class="input-box">
+                                        <label style="width: 150px;"></label>
+                                        <div class="dual-inputs">
+                                            <input type="text"
+                                                th:field="*{middleBusinessProject[__${iterStat.index}__][0]}"
+                                                placeholder="事業部 例: Bジ" maxlength="20" readonly />
+                                            <input type="text"
+                                                th:field="*{middleBusinessProject[__${iterStat.index}__][1]}"
+                                                placeholder="プロジェクト 例: 電池サービス" maxlength="20" readonly />
+                                            <button type="button" class="criteria-remove-btn"
+                                                onclick="removeCriteria(this)">－</button>
+                                        </div>
+                                    </div>
+                                </th:block>
+                            </th:block>
+                        </th:block>
+                    </div>
+                    <div class="add-button">
+                        <button type="button" onclick="addCriteria()">＋</button>
+                    </div>
+                </div>
+
+                <div class="input-box">
+                    <label>計測項目 <span class="required">※必須</span></label>
+                    <input type="text" id="measurementItem" th:field="*{measurementItem}" placeholder="例：コスト"
+                        maxlength="100">
+                </div>
+                <div class="input-box">
+                    <label>前年度末現状値 </label>
+                    <input type="number" id="lastYearEndValue" name="lastYearValue" placeholder="例： 10"
+                        min="-9999999999.9999999999" max="9999999999.9999999999" step="any" th:value="*{lastYearValue != null ? lastYearValue.stripTrailingZeros().toPlainString() : ''}">
+                </div>
+                <div class="input-box">
+                    <label>上期目標値 </label>
+                    <input type="number" id="lastFiscalYearEndValue" name="firstHalfTarget" placeholder="例： 20"
+                        min="-9999999999.9999999999" max="9999999999.9999999999" step="any" th:value="*{firstHalfTarget != null ? firstHalfTarget.stripTrailingZeros().toPlainString() : ''}">
+                </div>
+                <div class="input-box">
+                    <label>年度末目標値 </label>
+                    <input type="number" id="fiscalYearEndValue" name="annualTarget" placeholder="例： 30"
+                        min="-9999999999.9999999999" max="9999999999.9999999999" step="any" th:value="*{annualTarget != null ? annualTarget.stripTrailingZeros().toPlainString() : ''}">
+                </div>
+                <div class="input-box">
+                    <label>基準値 </label>
+                    <input type="number" id="baselineValue" name="baselineValue" placeholder="例： 0"
+                        min="-9999999999.9999999999" max="9999999999.9999999999" step="any" th:value="*{baselineValue != null ? baselineValue.stripTrailingZeros().toPlainString() : ''}">
+                </div>
+                <div class="input-box">
+                    <label>単位 <span class="required">※必須</span></label>
+                    <input type="text" id="unit" th:field="*{unit}" placeholder="例： 人、件、時間、円など (10桁以内)" maxlength="10">
+                </div>
+            </div>
+            <div class="btns">
+                <input type="hidden" id="proceedResultEditPage" name="proceedResultEditPage" value="false" />
+                <button class="btn-green" type="submit"
+                    onclick="document.getElementById('proceedResultEditPage').value = 'true'">実績値登録</button>
+                <button class="btn-blue" type="submit"
+                    onclick="document.getElementById('proceedResultEditPage').value = 'false'">保存</button>
+                <button class="btn-gray" id="clearBtn" type="button" onclick="handleClear()">クリア</button>
+            </div>
+        </form>
+    </div>
+    <template id="criteria-template">
+        <div class="input-box">
+            <label style="width: 150px;"></label>
+            <div class="dual-inputs">
+                <input type="text" class="division-input" placeholder="事業部 例: Bジ" maxlength="20" readonly />
+                <input type="text" class="project-input" placeholder="プロジェクト 例: 電池サービス" maxlength="20" readonly />
+                <button type="button" class="criteria-remove-btn" onclick="removeCriteria(this)">－</button>
+            </div>
+        </div>
+    </template>
+    <script th:src="@{/js/KpiInput.js}"></script>
+    <script th:replace="fragments/common :: scripts"></script>
+
+</body>
+
+</html>

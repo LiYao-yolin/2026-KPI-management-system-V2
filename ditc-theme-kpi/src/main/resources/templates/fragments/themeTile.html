@@ -1,0 +1,21 @@
+<a th:fragment="themeTile(theme)" th:href="@{'/themeKpi/' + ${theme.id}}" class="theme-tile-link">
+    <div class="theme-tile" th:classappend="${theme.complete ? 'completed' : 'uncompleted'}">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div class="theme-id" style="font-size:1.05em; font-weight:600; color:#4e7ad2; letter-spacing:1px;"> <span th:text="${theme.customId}"></span> </div>
+            <div class="complete-badge" th:classappend="${theme.complete ? 'completed' : 'uncompleted'}">
+                <span th:text="${theme.complete ? '目標達成' : '目標未達'}"></span>
+            </div>
+        </div>
+        <div class="theme-title">
+            <span th:text="${theme.themeName}"></span>
+        </div>
+        <div class="tile-field" data-field="大テーマ" th:attr="data-value=${theme.majorThemeCategory}"><strong>大テーマ:</strong> <span th:text="${theme.majorThemeCategory}"></span></div>
+        <div class="tile-field" data-field="セグメント" th:attr="data-value=${theme.segment}"><strong>セグメント:</strong> <span th:text="${theme.segment}"></span></div>
+        <div class="tile-field" data-field="技術領域" th:attr="data-value=${theme.techDomain}"><strong>技術領域:</strong> <span th:text="${theme.techDomain}"></span></div>
+        <div class="tile-field" data-field="ライフサイクル" th:attr="data-value=${theme.lifeCycle}"><strong>ライフサイクル:</strong> <span th:text="${theme.lifeCycle}"></span></div>
+        <div class="tile-field" data-field="主担当部門" th:attr="data-value=${theme.themeDivision}"><strong>主担当部門:</strong> <span th:text="${theme.themeDivision}"></span></div>
+        <div class="tile-field" data-field="テーマ責任者" th:attr="data-value=${theme.ditcMember}"><strong>テーマ責任者:</strong> <span th:text="${theme.ditcMember}"></span></div>
+        <div class="tile-field" data-field="骨太の方針" th:attr="data-value=${theme.policy}"><strong>骨太の方針:</strong> <span th:text="${theme.policy}"></span></div>
+        <div class="tile-field" data-field="結果指標" th:attr="data-value=${theme.outcomeKpiDefinition}"><strong>結果指標:</strong> <span th:text="${#strings.replace(#strings.replace(theme.outcomeKpiDefinition, '[', ''), ']', '')}"></span></div>
+    </div>
+</a>

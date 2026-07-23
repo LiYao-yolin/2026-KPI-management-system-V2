@@ -1,0 +1,40 @@
+<tr th:fragment="kpiRow(theme)" class="kpi-row">
+    <td th:style="${theme.inputActualValue} ? 'background-color:#f0f9f7;' : 'background-color:#f6e1df;'"> 
+        <div class="tile-field" data-field="大テーマ" th:attr="data-value=${theme.majorThemeCategory}"></div>
+        <div class="tile-field" data-field="セグメント" th:attr="data-value=${theme.segment}"></div>
+        <div class="tile-field" data-field="技術領域" th:attr="data-value=${theme.techDomain}"></div>
+        <div class="tile-field" data-field="ライフサイクル" th:attr="data-value=${theme.lifeCycle}"></div>
+        <div class="tile-field" data-field="主担当部門" th:attr="data-value=${theme.themeDivision}"></div>
+        <div class="tile-field" data-field="テーマ責任者" th:attr="data-value=${theme.ditcMember}"></div>
+        <div class="tile-field" data-field="骨太の方針" th:attr="data-value=${theme.policy}"></div>
+        <div class="tile-field" data-field="結果指標" th:attr="data-value=${#strings.replace(#strings.replace(theme.middleKpi.keySet(), '[', ''), ']', '')}"></div>
+        <div><strong>ID:</strong><span th:text="${theme.themeCustomId}"></span></div>
+        <div><strong>名前:</strong> <span class="theme-title" th:text="${theme.themeName}"></span></div>
+        <form th:action="@{'/themeKpi/' + ${theme.themeId}}" method="get" style="display:inline;">
+            <button type="submit" class="fancy-btn" style="margin-top:6px;">詳細</button>
+        </form>
+    </td>
+    <td th:style="${theme.inputActualValue} ? 'background-color:#f0f9f7;' : 'background-color:#f6e1df;'">
+        <div th:each="outcomeKpi : ${theme.middleKpi.keySet()}">
+            <p th:text="${outcomeKpi}"></p>
+        </div>
+    </td>
+    <td th:style="${theme.inputActualValue} ? 'background-color:#f0f9f7;' : 'background-color:#f6e1df;'">
+        <div th:each="outcomeKpi : ${theme.middleKpi}">
+            <div th:each="middleKpi : ${outcomeKpi.value}">
+                <p><strong th:text="${middleKpi.getKey()}"></strong>: <span th:text="${middleKpi.getValue() != null ? #numbers.formatInteger(middleKpi.getValue() * 100, 0) : 0}"></span>%</p>
+                <div class="progress-bar-container" style="background-color:#e0e0e0; border-radius:4px; width:100%; height:24px; margin-bottom:8px;">
+                    <div class="progress-bar" th:style="|width:${middleKpi.getValue() != null ? #numbers.formatInteger(middleKpi.getValue() * 100 > 100 ? 100 : middleKpi.getValue() * 100, 0) : 0}%; background-color:${middleKpi.getValue() != null && middleKpi.getValue() >= 1.0 ? '#4caf50' : '#f44336'}; height:100%; border-radius:4px;|"></div>
+                </div>
+            </div>
+        </div>
+    </td>
+    <td th:style="${theme.InputActualValue} ? 'background-color:#f0f9f7;' : 'background-color:#f6e1df;'">
+        <div th:each="leadingKpi : ${theme.leadingKpi}">
+            <p><strong th:text="${leadingKpi.getKey()}"></strong>: <span th:text="${leadingKpi.getValue() != null ? #numbers.formatInteger(leadingKpi.getValue() * 100, 0) : 0}"></span>%</p>
+            <div class="progress-bar-container" style="background-color:#e0e0e0; border-radius:4px; width:100%; height:24px; margin-bottom:8px; position:relative;" data-value="${leadingKpi.getValue()}">
+                <div class="progress-bar" th:style="|width:${leadingKpi.getValue() != null ? #numbers.formatInteger(leadingKpi.getValue() * 100 > 100 ? 100 : leadingKpi.getValue() * 100, 0) : 0}%; background-color:${leadingKpi.getValue() != null && leadingKpi.getValue() >= 1.0 ? '#4caf50' : '#f44336'}; height:100%; border-radius:4px;|"></div>
+            </div>
+        </div>
+    </td>
+</tr>

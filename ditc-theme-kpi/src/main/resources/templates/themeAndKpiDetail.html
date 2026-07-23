@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/common :: head('テーマ詳細')"></head>
+<body>
+    <header th:replace="fragments/common :: header"></header>
+    <div th:replace="fragments/common :: serverMessages"></div>
+    <div class="theme-container">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+            <h1 style="margin: 0;">テーマ基本情報</h1>
+            <div style="display: flex; gap: 16px;">
+                <form th:action="@{'/themeKpi/' + ${themeId} + '/middleKpi/new'}" method="get" style="margin:0;">
+                    <button type="submit" class="fancy-btn-go">結果指標・中間指標の追加</button>
+                </form>
+                <form th:action="@{'/themeKpi/' + ${themeId} + '/leadingKpi/new'}" method="get" style="margin:0;">
+                    <button type="submit" class="fancy-btn-go">先行指標の追加</button>
+                </form>
+            </div>
+        </div>
+        <div class="theme-detail-grid">
+            <div class="theme-detail-left">
+                <div style="display:flex; align-items:center; justify-content:space-between;">
+                    <h2 class="theme-title" th:text="${themeKpi.themeName}"></h2>
+                    <form th:action="@{'/themeKpi/' + ${themeId} + '/edit'}" method="get" style="margin:0;">
+                        <button type="submit" class="fancy-btn">変更</button>
+                    </form>
+                    <form th:action="@{'/themeKpi/' + ${themeId} + '/delete'}" method="post" style="margin:0;" onsubmit="return confirm('本当に削除しますか？');">
+                        <button type="submit" class="fancy-btn-delete">削除</button>
+                    </form>
+                </div>
+                <table class="theme-entity-table">
+                    <tbody>
+                        <tr><th>ID</th><td th:text="${themeKpi.customId != null && !#strings.isEmpty(themeKpi.customId) ? themeKpi.customId : '未指定'}" th:style="${themeKpi.customId == null or #strings.isEmpty(themeKpi.customId) ? 'color:#888;' : ''}"></td></tr>
+                        <tr><th>年度</th><td th:text="${themeKpi.fiscalYear != null && !#strings.isEmpty(themeKpi.fiscalYear) ? themeKpi.fiscalYear : '未指定'}" th:style="${themeKpi.fiscalYear == null or #strings.isEmpty(themeKpi.fiscalYear) ? 'color:#888;' : ''}"></td></tr>
+                        <tr><th>大テーマ</th><td th:text="${themeKpi.majorThemeCategory != null && !#strings.isEmpty(themeKpi.majorThemeCategory) ? themeKpi.majorThemeCategory : '未指定'}" th:style="${themeKpi.majorThemeCategory == null or #strings.isEmpty(themeKpi.majorThemeCategory) ? 'color:#888;' : ''}"></td></tr>
+                        <tr><th>セグメント</th><td th:text="${themeKpi.segment != null && !#strings.isEmpty(themeKpi.segment) ? themeKpi.segment : '未指定'}" th:style="${themeKpi.segment == null or #strings.isEmpty(themeKpi.segment) ? 'color:#888;' : ''}"></td></tr>
+                        <tr><th>技術領域</th><td th:text="${themeKpi.techDomain != null && !#strings.isEmpty(themeKpi.techDomain) ? themeKpi.techDomain : '未指定'}" th:style="${themeKpi.techDomain == null or #strings.isEmpty(themeKpi.techDomain) ? 'color:#888;' : ''}"></td></tr>
+                        <tr><th>ライフサイクル</th><td th:text="${themeKpi.lifeCycle != null && !#strings.isEmpty(themeKpi.lifeCycle) ? themeKpi.lifeCycle : '未指定'}" th:style="${themeKpi.lifeCycle == null or #strings.isEmpty(themeKpi.lifeCycle) ? 'color:#888;' : ''}"></td></tr>
+                        <tr><th>主担当部門</th><td th:text="${themeKpi.themeDivision != null && !#strings.isEmpty(themeKpi.themeDivision) ? themeKpi.themeDivision : '未指定'}" th:style="${themeKpi.themeDivision == null or #strings.isEmpty(themeKpi.themeDivision) ? 'color:#888;' : ''}"></td></tr>
+                        <tr><th>テーマ責任者</th><td th:text="${themeKpi.ditcMember != null && !#strings.isEmpty(themeKpi.ditcMember) ? themeKpi.ditcMember : '未指定'}" th:style="${themeKpi.ditcMember == null or #strings.isEmpty(themeKpi.ditcMember) ? 'color:#888;' : ''}"></td></tr>
+                        <tr><th>骨太の方針</th><td th:text="${themeKpi.policy != null && !#strings.isEmpty(themeKpi.policy) ? themeKpi.policy : '未指定'}" th:style="${themeKpi.policy == null or #strings.isEmpty(themeKpi.policy) ? 'color:#888;' : ''}"></td></tr>
+                        <tr><th>結果指標</th>
+                            <td>
+                                <div style="display:flex; flex-wrap:wrap; gap:8px;">
+                                    <div th:if="${themeKpi.outcomeMiddleKpi.keySet().size() == 0}" style="color:#888;">未指定</div>
+                                    <div th:each="outcomeKpi : ${themeKpi.outcomeMiddleKpi.keySet()}" style="background:#e3f2fd; border-radius:6px; padding:4px 12px; font-weight:bold; color:#1976d2; margin-bottom:4px;">
+                                        <span th:text="${!#strings.isEmpty(outcomeKpi) ? outcomeKpi : '未指定'}"></span>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="margin: 20px 0 16px 0;">
+                    <label for="themeOverview" style="font-weight:bold; font-size:1.1em; color:#333;">テーマ概要</label><br>
+                    <div id="themeOverview" class="theme-detail-box">
+                        <span th:text="${themeKpi.themeOverview}"></span>
+                    </div>
+                </div>
+                <div style="margin-bottom: 32px;">
+                    <label for="expectedOutcome" style="font-weight:bold; font-size:1.1em; color:#333;">予定結果</label><br>
+                    <div id="expectedOutcome" class="theme-detail-box">
+                        <span th:text="${themeKpi.expectedOutcome}"></span>
+                    </div>
+                </div>
+            </div>
+            <script src="/js/chart.js"></script>
+            <script>
+                var qValues = {};
+            </script>
+            <div class="theme-detail-right">
+                <div th:each="outcomeMiddleKpi : ${themeKpi.outcomeMiddleKpi}" style="border: solid 2px #ccc; padding: 16px; margin-bottom: 24px; border-radius: 8px;">
+                    <div style="display:flex; align-items:center; justify-content:space-between;">
+                        <h2 class="theme-title">結果指標：<span th:text="${outcomeMiddleKpi.key}"></span></h2>
+                    </div>
+                    <div th:each="middleKpi : ${outcomeMiddleKpi.value}">
+                        <hr>
+                        <div th:replace="fragments/detailsKpiTable :: detailsKpiTable(${middleKpi}, ${themeId}, middleKpi, 中間指標)"></div>
+                    </div>
+                </div>
+                <h2 class="theme-title" th:if="${themeKpi.leadingKpi != null and #lists.size(themeKpi.leadingKpi) > 0}">先行指標</h2>
+                <div th:each="leadingKpi : ${themeKpi.leadingKpi}">
+                    <hr>
+                    <div th:replace="fragments/detailsKpiTable :: detailsKpiTable(${leadingKpi}, ${themeId}, leadingKpi, 先行指標)"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script th:replace="fragments/common :: scripts"></script>
+</body>
+</html>

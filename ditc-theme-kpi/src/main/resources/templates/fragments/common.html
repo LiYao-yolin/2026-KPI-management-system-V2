@@ -1,0 +1,23 @@
+<div th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <title th:text="${title}">ページタイトル</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</div>
+
+<div th:fragment="header">
+    <header>
+        <a href="/themeKpi/themeList" class="logo">テーマKPI管理システム</a> 
+    </header>
+</div>
+
+<div th:fragment="scripts">
+    <script th:src="@{/js/toast.js}"></script>
+</div>
+
+<div th:fragment="serverMessages" 
+     id="server-messages" 
+     style="display: none;">
+    <span th:if="${error}" th:attr="data-error=${error}" th:text="'Error: ' + ${error}"></span>
+    <span th:if="${successMessage}" th:attr="data-success=${successMessage}" th:text="'Success: ' + ${successMessage}"></span>
+    <span th:if="${warningMessage}" th:attr="data-warning=${warningMessage}" th:text="'Warning: ' + ${warningMessage}"></span>
+</div>

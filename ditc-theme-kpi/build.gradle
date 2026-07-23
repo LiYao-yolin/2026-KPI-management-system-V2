@@ -1,0 +1,116 @@
+buildscript {
+
+    repositories {
+        mavenLocal()
+		mavenCentral()
+    }
+    dependencies {
+        classpath 'org.springframework.boot:spring-boot-gradle-plugin:3.4.3'
+    }
+}
+
+apply plugin: 'base'
+apply plugin: 'java'
+apply plugin: 'eclipse-wtp'
+apply plugin: 'org.springframework.boot'
+apply plugin: 'io.spring.dependency-management'
+//apply plugin: 'war'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+base {
+    archivesName = 'ditc-theme-kpi'
+}
+version = '3.3.0'
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+}
+
+dependencies {
+
+    implementation 'com.google.code.gson:gson'
+    implementation 'org.glassfish.jaxb:jaxb-runtime'
+    implementation 'org.springframework.boot:spring-boot-starter-aop'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.mybatis.spring.boot:mybatis-spring-boot-starter:3.0.4'
+    ////warプラグイン利用時はprovidedCompileに変更
+    implementation 'org.springframework.boot:spring-boot-starter-tomcat'
+    ////認証・認可コンポーネントを利用する場合はコメントアウトを外す
+    //implementation 'org.springframework.boot:spring-boot-starter-security'
+    
+    //// for the vulnerability countermeasure of CVE-2023-39017
+    //implementation 'org.quartz-scheduler:quartz:2.5.0'
+    
+    //implementation 'org.thymeleaf.extras:thymeleaf-extras-springsecurity6'
+    //implementation 'org.springframework.security:spring-security-taglibs'
+    //implementation ('org.springframework.security:spring-security-jwt:1.1.1.RELEASE') {
+    //    exclude group:'org.bouncycastle', module:'bcpkix-jdk15on' // for vulnerability
+    //}
+    //implementation 'org.bouncycastle:bcpkix-jdk18on:1.80' // for vulnerability
+    //implementation 'com.nimbusds:oauth2-oidc-sdk:11.21'
+    //// redisによる冗長化を利用する場合はコメントアウトを外す
+    //implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+    //implementation 'org.springframework.session:spring-session-data-redis'
+    ////WebSoketを利用しない場合はコメントアウトする
+    implementation 'org.springframework.boot:spring-boot-starter-websocket'
+    ////ORMapperとしてJPAを利用しない場合はコメントアウトする
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    ////メールコンポーネントを利用しない場合はコメントアウトする
+    implementation 'org.springframework.boot:spring-boot-starter-mail'
+    implementation fileTree(dir: "lib/compile", include: '*.jar')
+
+    // .env support for Spring Boot
+    // implementation 'io.github.cdimascio:dotenv-spring-boot:3.0.0'
+
+    //@Retryable用に追加
+    implementation 'org.springframework.retry:spring-retry'
+    implementation 'org.springframework.boot:spring-boot-starter-aop'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    
+
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    // runtimeOnly 'org.hsqldb:hsqldb'
+    // runtimeOnly 'org.postgresql:postgresql'
+    // runtimeOnly 'org.postgresql:postgresql:42.7.5'
+    runtimeOnly files('lib/compile/postgresql-42.7.5.jar')
+    //providedRuntime 'org.hsqldb:hsqldb'
+    // providedRuntime 'org.postgresql:postgresql'
+}
+
+test {
+    useJUnitPlatform()
+    systemProperty 'file.encoding', 'UTF-8'
+    systemProperty 'user.timezone', 'Asia/Tokyo'
+    jvmArgs '-Dfile.encoding=UTF-8'
+}
+
+wrapper { gradleVersion = '8.11.1' }
+
+tasks.javadoc {
+    destinationDir = file("${projectDir}/../../docs/javadoc")
+    options.encoding = 'UTF-8'
+}
+
+// テスト用のjavadocを出力するtaskの定義
+tasks.register('testJavadoc', Javadoc) {
+    group = 'Documentation'
+    description = 'Generates Javadoc for test sources.'
+    source = sourceSets.test.allJava
+    classpath = sourceSets.test.compileClasspath
+    destinationDir = file("${projectDir}/../../docs/javadoc-test")
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(Javadoc) {
+    options.addBooleanOption('private', true)
+}

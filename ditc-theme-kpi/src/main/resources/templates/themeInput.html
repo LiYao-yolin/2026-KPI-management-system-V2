@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/common :: head(${theme.name != null} ? 'テーマ変更登録' : 'テーマ新規登録')"></head>
+<body>
+    <header th:replace="fragments/common :: header"></header>
+    <div th:replace="fragments/common :: serverMessages"></div>
+    <div class="theme-container">
+        <h1 th:text="${theme.name != null} ? 'テーマ変更登録' : 'テーマ新規登録'"></h1>
+        <form class="theme-input-form" method="post" th:action="${theme.name != null} ? @{'/themeKpi/' + ${theme.id}} : @{/themeKpi}" th:object="${theme}">
+            <table class="theme-input-table" style="width:100%; border-collapse:separate; border-spacing:0;">
+                <tr>
+                    <td colspan="2">
+                        <label for="name">テーマ名 <span class="required-mark">※必須</span></label>
+                        <input th:field="*{name}" type="text" id="name" class="input-text fancy-input required-input" required style="width:100%;" minlength="1" maxlength="30">
+                    </td>
+                    <td>
+                        <label for="majorThemeCategory">大テーマ</label>
+                        <select th:field="*{majorThemeCategory}" id="majorThemeCategory" class="input-select fancy-select custom-arrow" style="width:100%;">
+                            <option value=""></option>
+                            <option th:each="mtc : ${dropdownAttributes.majorThemeCategories}" th:value="${mtc.key}" th:text="${mtc.value}"></option>
+                        </select>
+                    </td>
+                    <td>
+                        <label for="segment">セグメント</label>
+                        <select th:field="*{segment}" id="segment" class="input-select fancy-select custom-arrow" style="width:100%;">
+                            <option value=""></option>
+                            <option th:each="seg : ${dropdownAttributes.segments}" th:value="${seg.key}" th:text="${seg.value}"></option>
+                        </select>
+                    </td>
+                    <td>
+                        <label for="fiscalYear">年度 <span class="required-mark">※必須</span></label>
+                        <select th:field="*{fiscalYear}" id="fiscalYear" class="input-select fancy-select custom-arrow required-input" required style="width:100%;">
+                            <option th:each="y : ${dropdownAttributes.fiscalYears}" th:value="${y}" th:text="${y}"></option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <label for="techDomain">技術領域</label>
+                        <select th:field="*{techDomain}" id="techDomain" class="input-select fancy-select custom-arrow" style="width:100%;">
+                            <option value=""></option>
+                            <option th:each="td : ${dropdownAttributes.techDomains}" th:value="${td.key}" th:text="${td.value}"></option>
+                        </select>
+                    </td>
+                    <td>
+                        <label for="lifeCycle">ライフサイクル</label>
+                        <select th:field="*{lifeCycle}" id="lifeCycle" class="input-select fancy-select custom-arrow" style="width:100%;">
+                            <option value=""></option>
+                            <option th:each="lc : ${dropdownAttributes.lifeCycles}" th:value="${lc.key}" th:text="${lc.value}"></option>
+                        </select>
+                    </td>
+                    <td>
+                        <label for="themeDivision">主担当部門</label>
+                        <select th:field="*{themeDivision}" id="themeDivision" class="input-select fancy-select custom-arrow" style="width:100%;">
+                            <option value=""></option>
+                            <option th:each="td : ${dropdownAttributes.themeDivisions}" th:value="${td.key}" th:text="${td.value}"></option>
+                        </select>
+                    </td>
+                    <td>
+                        <label for="ditcMember">テーマ責任者</label>
+                        <input th:field="*{ditcMember.name}" type="text" id="ditcMember" class="input-text fancy-input custom-arrow" style="width:100%;" maxlength="30">
+                    </td>
+                    <td>
+                        <label for="policy">骨太の方針</label>
+                        <select th:field="*{policy}" id="policy" class="input-select fancy-select custom-arrow" style="width:100%;">
+                            <option value=""></option>
+                            <option th:each="pol : ${dropdownAttributes.policies}" th:value="${pol.key}" th:text="${pol.value}"></option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="2">
+                        <label for="overview">テーマ概要</label>
+                        <textarea th:field="*{overview}" id="overview" class="input-text fancy-input theme-input-large" rows="5" style="width:100%;" maxlength="500"></textarea>
+                    </td>
+                    <td colspan="2">
+                        <label for="expectedOutcome">予定結果</label>
+                        <textarea th:field="*{expectedOutcome}" id="expectedOutcome" class="input-text fancy-input theme-input-large" rows="5" style="width:100%;" maxlength="500"></textarea>
+                    </td>
+                    <td style="height:100%; vertical-align:bottom;">
+                        <div style="display:flex; flex-direction:column; justify-content:flex-end; height:100%;">
+                            <button type="submit" class="fancy-btn" style="width:100%;">保存</button>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+            <input type="hidden" th:field="*{customId}" />
+        </form>
+    </div>
+    <script src="/js/themeInput.js"></script>
+    <script th:replace="fragments/common :: scripts"></script>
+</body>
+</html>

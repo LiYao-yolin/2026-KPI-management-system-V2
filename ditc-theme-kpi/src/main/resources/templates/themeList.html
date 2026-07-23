@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/common :: head('テーマ一覧')"></head>
+<body>
+    <div th:replace="fragments/common :: serverMessages"></div>
+    <header th:replace="fragments/common :: header"></header>
+    <div class="theme-container">
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+            <h1>テーマ一覧</h1>
+            <form method="get" class="theme-list-controls theme-list-form" id="themeListForm" style="margin:0;">
+                <button type="submit" formaction="/themeKpi/kpiList">全テーマの指標情報画面へ</button>
+                <button type="button" onclick="location.href='/themeKpi/new'">新規登録</button>
+            </form>
+        </div>
+        <div class="theme-list-controls">
+            <label>年度:
+                <select name="year" id="yearSelect">
+                    <option th:each="y : ${fiscalYears}" th:value="${y}" th:text="${y}" th:selected="${y == fiscalYear}"></option>
+                </select>
+            </label>
+            <label>分類項目:
+                <select name="sortField" id="sortFieldSelect">
+                    <option value="">未指定（並び替えなし）</option>
+                    <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}"></option>
+                </select>
+            </label>
+            <label>フィルタリング:
+                <select name="filterField" id="filterFieldSelect">
+                    <option value="" selected="true" disabled>選択してください</option>
+                    <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}"></option>
+                </select>
+            </label>
+            <select name="filterValue" id="filterValueSelect" hidden="true"></select>
+        </div>
+        <div id="activeFilters" class="active-filters"></div>
+        <div class="theme-tiles">
+            <div th:each="theme : ${themeListItems}">
+                <a th:replace="fragments/themeTile :: themeTile(${theme})"></a>
+            </div>
+        </div>
+    </div>
+    <script th:inline="javascript">
+        const themeLifeCycles = [[${lifeCycles}]];
+        const themeMajorThemes = [[${majorThemes}]];
+        const themeSegments = [[${segments}]];
+        const themeTechDomains = [[${techDomains}]];
+        const themeDivisions = [[${themeDivisions}]];
+        const themePolicies = [[${policies}]];
+        const themeDitcMembers = [[${ditcMembers}]];
+        const themeOutcomeDefinitions = [[${outcomeDefinitions}]];
+    </script>
+    <script src="/js/themeList.js"></script>
+    <script th:replace="fragments/common :: scripts"></script>
+</body>
+</html>
